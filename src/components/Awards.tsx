@@ -207,7 +207,7 @@ export function Awards() {
               <p className="mt-3 leading-relaxed text-mist">
                 Ce prix distingue les étudiants congolais du Maroc ayant obtenu au moins {award.threshold}/20 de moyenne générale sur l'année{" "}
                 {award.academicYear.replace("-", "–")}. J'ai terminé cette année, ma 2<sup>e</sup> du cycle ingénieur Robotique & Cobotique à l'UEMF,
-                avec <span className="text-amber">17,77/20</span>, à la première place de ma promotion.
+                avec une moyenne générale de <span className="text-amber">17,77/20</span>.
               </p>
             </Reveal>
 
@@ -215,7 +215,7 @@ export function Awards() {
               <div className="mt-7 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-amber/20 bg-amber/15">
                 {[
                   { v: <Counter to={award.average} decimals={2} suffix="/20" />, l: `moyenne ${award.academicYear}` },
-                  { v: <>1<sup className="text-base">er</sup></>, l: "de ma promotion" },
+                  { v: <>≥ {award.threshold}/20</>, l: "seuil d'éligibilité" },
                   { v: <>UMB #3</>, l: "Honoris Day" },
                 ].map((s, i) => (
                   <div key={i} className="bg-ink-950/90 px-4 py-4">
