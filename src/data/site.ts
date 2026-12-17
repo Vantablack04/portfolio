@@ -17,6 +17,7 @@ export const site = {
     github: "https://github.com/Vantablack04",
     linkedin: "https://linkedin.com/in/fortune-ngoma",
     email: "fobangoma72@gmail.com",
+    phone: "+212 6 53 73 37 13",
     // CV général (généré depuis cv/cv.html avec `npm run cv`) ; vide = bouton masqué.
     cv: "cv-fortune-ngoma.pdf",
   },

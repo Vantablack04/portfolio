@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, Download, Mail, Phone } from "lucide-react";
 import { useState } from "react";
 import { site } from "../data/site";
 import { useLocalTime } from "../lib/useLocalTime";
@@ -10,6 +10,7 @@ export function Contact() {
   const links = [
     { href: site.links.linkedin, label: "LinkedIn", sub: "linkedin.com/in/fortune-ngoma", icon: LinkedinIcon, show: true },
     { href: site.links.github, label: "GitHub", sub: "github.com/Vantablack04", icon: GithubIcon, show: true },
+    { href: `tel:${site.links.phone.replace(/\s/g, "")}`, label: "Téléphone", sub: site.links.phone, icon: Phone, show: !!site.links.phone },
   ].filter((l) => l.show);
   const time = useLocalTime(site.timezone);
   const [copied, setCopied] = useState(false);
@@ -69,13 +70,12 @@ export function Contact() {
           </Reveal>
         )}
 
-        <div className="mt-12 grid gap-3 md:grid-cols-3">
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {links.map((l, i) => (
             <Reveal key={l.label} delay={0.08 * i}>
               <a
                 href={l.href}
-                target="_blank"
-                rel="noreferrer"
+                {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                 className="group glass flex items-center gap-4 rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:border-white/25"
               >
                 <span className="grid h-12 w-12 place-items-center rounded-xl bg-white/5 text-white transition group-hover:bg-gradient-to-br group-hover:from-cyan group-hover:to-violet group-hover:text-ink-950">
