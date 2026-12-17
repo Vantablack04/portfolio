@@ -74,6 +74,7 @@ const milestones = [
   { y: "2022", t: "Bac scientifique", p: "Kinshasa, RD Congo" },
   { y: "2022 – 2024", t: "Classes préparatoires intégrées", p: "UEMF, Fès" },
   { y: "2024 – 2027", t: "Cycle ingénieur Robotique & Cobotique", p: "EIDIA, Fès" },
+  { y: "Déc. 2026", t: "Prix d'excellence académique", p: "UESCOM · moyenne 17,77/20" },
   { y: "2027", t: "Mon PFE… peut-être chez vous ?", p: "4 à 6 mois, dès février", future: true },
 ];
 
@@ -212,7 +213,8 @@ export function About() {
                 <p>
                   J'ai grandi à <span className="text-amber">Kinshasa</span>, en RD Congo, où j'ai obtenu mon bac scientifique en 2022. La même année, j'ai
                   parcouru près de 4 800 km pour rejoindre <span className="text-cyan">Fès</span> : la prépa intégrée de l'UEMF d'abord, puis le cycle
-                  ingénieur Robotique & Cobotique de l'EIDIA, dont j'entame la dernière année.
+                  ingénieur Robotique & Cobotique de l'EIDIA, dont j'entame la dernière année. En décembre 2026, ce chemin a été récompensé :
+                  l'UESCOM m'a désigné <span className="text-amber">meilleur étudiant congolais en sciences & techniques</span> au Maroc.
                 </p>
               </Reveal>
               <Reveal delay={0.05}>

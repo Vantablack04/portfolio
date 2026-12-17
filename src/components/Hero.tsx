@@ -187,7 +187,7 @@ export function Hero({ ready }: { ready: boolean }) {
             { v: <Counter to={92} prefix="−" suffix=" %" />, l: "de coût de suivi grâce au PSO" },
             { v: <Counter to={0} />, l: "collision sur 6 scénarios" },
             { v: <Counter to={5} />, l: "projets robotiques menés" },
-            { v: <>ROS 2</>, l: "Humble · Nav2 · Gazebo" },
+            { v: <Counter to={17.77} decimals={2} suffix="/20" />, l: "moyenne · prix d'excellence 2026" },
           ].map((s, i) => (
             <div key={i} className="bg-ink-950/80 px-5 py-5 backdrop-blur-md">
               <div className="font-display text-3xl font-semibold text-white tabular-nums md:text-4xl">{s.v}</div>

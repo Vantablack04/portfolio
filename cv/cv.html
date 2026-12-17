@@ -10,7 +10,7 @@
   :root { --ink: #0b1220; --muted: #4b5563; --line: #e5e7eb; --cyan: #0891b2; --violet: #7c3aed; --amber: #d97706; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 210mm; height: 297mm; }
-  body { font-family: "Inter Variable", sans-serif; color: var(--ink); font-size: 9.1pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Inter Variable", sans-serif; color: var(--ink); font-size: 8.95pt; line-height: 1.38; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { position: relative; width: 210mm; height: 297mm; padding: 12mm 12mm 9mm; overflow: hidden; }
   .bar { position: absolute; inset: 0 0 auto 0; height: 4mm; background: linear-gradient(90deg, #22d3ee, #a855f7 60%, #fbbf24); }
   header { display: flex; justify-content: space-between; align-items: center; gap: 6mm; padding-bottom: 4mm; border-bottom: 1px solid var(--line); }
@@ -54,6 +54,15 @@
   .soft { display: flex; flex-wrap: wrap; gap: 1.2mm; }
   .soft span { font-size: 7.8pt; padding: 0.4mm 2mm; border: 1px solid var(--line); border-radius: 99px; }
   .note { font-size: 7.8pt; color: var(--muted); }
+  .award { display: flex; gap: 3mm; align-items: center; margin: -1mm 0 4mm; padding: 2.4mm 3mm; border-radius: 2.5mm; background: linear-gradient(90deg, #fffbeb, #fef3c7 70%, #fff7ed); border: 1px solid #fde68a; }
+  .award h3 { font-size: 9.2pt; font-weight: 650; }
+  .award .date { color: #92400e; }
+  .award .num { color: #b45309; }
+  .aw-sub { font-size: 8.3pt; color: #78350f; margin-top: 0.3mm; }
+  .medal { flex-shrink: 0; width: 8mm; height: 8mm; border-radius: 50%; display: grid; place-items: center; font-size: 11pt; color: #fff; background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 0 0 0.6mm #fde68a; }
+  .sk-inline { font-size: 8.3pt; color: #374151; }
+  ul.courses { margin-top: 0; font-size: 8.2pt; color: #374151; }
+  ul.courses li { margin-bottom: 0.8mm; }
   footer { position: absolute; left: 13mm; right: 13mm; bottom: 7mm; font-size: 7.4pt; color: #9ca3af; display: flex; justify-content: space-between; }
 </style>
 </head>
@@ -72,7 +81,7 @@
     <div class="contact">
       <a href="mailto:fobangoma72@gmail.com">fobangoma72@gmail.com</a><br />
       <a href="tel:+212653733713">+212&nbsp;6&nbsp;53&nbsp;73&nbsp;37&nbsp;13</a> · Fès, Maroc<br />
-      <a href="https://linkedin.com/in/fortune-ngoma">linkedin.com/in/fortune-ngoma</a><br />
+      <a href="https://www.linkedin.com/in/fortune-ngoma-292124363">linkedin.com/in/fortune-ngoma-292124363</a><br />
       <a href="https://github.com/Vantablack04">github.com/Vantablack04</a><br />
       <a class="pf" href="https://vantablack04.github.io/portfolio/">vantablack04.github.io/portfolio</a>
     </div>
@@ -84,16 +93,23 @@
         <h2>Profil</h2>
         <p class="lead">
           Élève-ingénieur en dernière année à l'UEMF (EIDIA), je conçois des robots mobiles de bout en bout&nbsp;: perception par vision et IA
-          embarquée, navigation sous ROS&nbsp;2, commande et optimisation. J'aime les résultats mesurés et reproductibles, et j'ai l'habitude de
-          travailler en équipe, y compris comme chef de projet. Je souhaite mettre cette rigueur au service d'une équipe industrielle ou de
-          recherche et continuer à progresser à ses côtés.
+          embarquée, navigation sous ROS&nbsp;2, commande et optimisation. Rigoureux, attaché aux résultats mesurés et habitué au travail en
+          équipe, y compris comme chef de projet.
         </p>
       </section>
+
+      <div class="award">
+        <div class="medal">★</div>
+        <div>
+          <div class="row"><h3>Prix d'excellence académique · Meilleur étudiant congolais en sciences &amp; techniques</h3><span class="date">Déc. 2026</span></div>
+          <div class="aw-sub">UESCOM, Honoris Day (UMB Édition&nbsp;3), Rabat · moyenne générale de <span class="num">17,77/20</span> en 2<sup>e</sup>&nbsp;année du cycle ingénieur</div>
+        </div>
+      </div>
 
       <section>
         <h2>Expérience</h2>
         <div class="item">
-          <div class="row"><h3>Stagiaire de recherche (PFA) · Contrôleur flou optimisé par PSO</h3><span class="date">Juin – Août 2026</span></div>
+          <div class="row"><h3>Stage de recherche (PFA) · Commande floue optimisée par PSO</h3><span class="date">Juin – Août 2026</span></div>
           <div class="org">Laboratoire des Mathématiques et de Science des Données (LMSD), USMBA, Fès</div>
           <ul>
             <li>Optimisation par essaim particulaire de <span class="num">15 paramètres</span> d'un contrôleur flou de Mamdani (25 règles) de suivi de personne, en simulation déterministe avec latence, bruit et dynamique des actionneurs.</li>
@@ -135,8 +151,7 @@
         <div class="item">
           <div class="row"><h3>Autres projets ROS&nbsp;2</h3><span class="date">2025 – 2026</span></div>
           <ul>
-            <li><b>ROS&nbsp;2 Fleet Lab</b>&nbsp;: 10 paquets, interfaces sur mesure, serveurs d'action, flotte de robots hétérogènes avec arrêt d'urgence.</li>
-            <li><b>Bumperbot</b>&nbsp;: robot différentiel de l'URDF/Xacro à la commande des roues (ros2_control, Gazebo, Python et C++).</li>
+            <li><b>ROS&nbsp;2 Fleet Lab</b>&nbsp;: flotte multi-robots (10 paquets, actions, arrêt d'urgence) · <b>Bumperbot</b>&nbsp;: robot différentiel, de l'URDF à la commande des roues.</li>
           </ul>
         </div>
       </section>
@@ -175,15 +190,16 @@
 
       <section>
         <h2>Savoir-être</h2>
-        <div class="soft">
-          <span>Rigueur</span><span>Esprit d'analyse</span><span>Travail en équipe</span><span>Gestion de projet</span><span>Autonomie</span><span>Sens des responsabilités</span>
-        </div>
+        <p class="sk-inline">Rigueur · Esprit d'analyse · Travail en équipe · Gestion de projet · Autonomie · Sens des responsabilités</p>
       </section>
 
       <section>
-        <h2>Démos</h2>
-        <p class="note">Démos interactives de chaque projet (simulation PSO, contrôleur flou, détection de chute…) sur mon portfolio&nbsp;:
-          <a style="color:var(--cyan);text-decoration:none;font-weight:600" href="https://vantablack04.github.io/portfolio/">vantablack04.github.io/portfolio</a></p>
+        <h2>Formations en ligne</h2>
+        <p class="note" style="margin-bottom:1.2mm">Udemy · en cours, certificats à venir</p>
+        <ul class="courses">
+          <li><b>Self Driving and ROS&nbsp;2</b>, 4&nbsp;modules&nbsp;: odométrie, perception, localisation, navigation</li>
+          <li><b>ROS&nbsp;2 Jazzy</b> · <b>Linux to ROS&nbsp;2</b> · <b>Manipulateurs</b></li>
+        </ul>
       </section>
     </aside>
   </div>

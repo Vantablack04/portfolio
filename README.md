@@ -16,7 +16,8 @@ commande floue optimisée par essaim particulaire et vision par ordinateur.
    Viennent ensuite les résultats chiffrés, la galerie des figures du rapport (visionneuse), les limites et les perspectives.
 5. **Projets** : PV-CLIP (détection de chute : squelette, CLIP zero-shot, décision sur 4 trames), HospiBot (A* + LiDAR + effet SLAM), ROS 2 Fleet Lab (flotte et arrêt d'urgence), Bumperbot (joystick et cinématique différentielle).
 6. **Compétences** : chaque compétence renvoie au projet où elle a été mise en œuvre, plus les langues et le savoir-être.
-7. **Contact** : e-mail (copie en un clic), LinkedIn, GitHub et téléchargement du CV.
+7. **Distinctions & certifications** : prix d'excellence académique UESCOM 2026 (certificat en visionneuse) et les 7 formations Udemy en cours, avec leur avancement.
+8. **Contact** : e-mail (copie en un clic), LinkedIn, GitHub et téléchargement du CV.
 
 ## Stack
 
@@ -36,6 +37,7 @@ npm run preview
 
 - **Infos personnelles, e-mail, CV, statut** : `src/data/site.ts`
 - **Textes, parcours, projets, compétences, chiffres** : `src/data/content.ts`
+- **Formations / certificats** : dans `src/data/content.ts` (`selfDrivingTrack`, `otherCourses`), mettre à jour `progress` et renseigner `certificate` avec le lien du certificat une fois obtenu
 - **Photo** : déposer l'image dans `public/` et renseigner `photo` dans `src/data/site.ts` (sinon un monogramme s'affiche)
 - **CV** : modifier `cv/cv.html` puis `npm run cv` pour régénérer `public/cv-fortune-ngoma.pdf` (nécessite Playwright et Chromium)
 - **Vidéos de démo** : voir `public/videos/README.md` (un champ `video` à renseigner par projet)

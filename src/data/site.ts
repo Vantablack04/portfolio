@@ -15,7 +15,7 @@ export const site = {
   shortAvailability: "Stage PFE · février 2027",
   links: {
     github: "https://github.com/Vantablack04",
-    linkedin: "https://linkedin.com/in/fortune-ngoma",
+    linkedin: "https://www.linkedin.com/in/fortune-ngoma-292124363",
     email: "fobangoma72@gmail.com",
     phone: "+212 6 53 73 37 13",
     // CV général (généré depuis cv/cv.html avec `npm run cv`) ; vide = bouton masqué.
@@ -36,5 +36,6 @@ export const navItems = [
   { id: "flagship", label: "Projet phare" },
   { id: "projects", label: "Projets" },
   { id: "skills", label: "Compétences" },
+  { id: "awards", label: "Distinctions" },
   { id: "contact", label: "Contact" },
 ] as const;

@@ -299,3 +299,102 @@ export const marquee = [
   "ROS 2", "Nav2", "SLAM", "Gazebo", "Jetson Orin Nano", "TensorRT", "Python", "C++", "PSO",
   "Logique floue", "YOLO", "CLIP", "DeepSORT", "OpenCV", "PyTorch", "MATLAB / Simulink", "Arduino", "Flask",
 ];
+
+// ─────────────────────────────────────────────────────────────
+//  Distinctions et formations en ligne
+// ─────────────────────────────────────────────────────────────
+
+export const award = {
+  title: "Meilleur étudiant congolais en sciences & techniques",
+  certificate: "Certificat d'excellence académique",
+  org: "UESCOM · Union des Étudiants et Stagiaires Congolais au Maroc",
+  event: "UESCOM Mwana Mboka · Honoris Day, UMB Édition 3",
+  place: "Rabat",
+  date: "12 décembre 2026",
+  average: 17.77,
+  context: "Obtenue en 2e année du cycle ingénieur Robotique & Cobotique à l'Université Euro-Méditerranéenne de Fès",
+  quote:
+    "Pour son parcours académique remarquable, son sérieux et sa persévérance, qui font honneur à la communauté estudiantine congolaise au Maroc.",
+  image: "awards/excellence-uescom-2026.webp",
+  imageSize: { w: 1254, h: 904 },
+};
+
+export type Course = {
+  title: string;
+  /** Sous-titre court affiché en gros (module ou thème). */
+  short: string;
+  instructors: string;
+  /** Avancement en %, 0 = inscrit, pas encore commencé. */
+  progress: number;
+  /** Lien vers le certificat une fois obtenu (vide en attendant). */
+  certificate: string;
+  topics: string[];
+  related?: { label: string; target: string };
+};
+
+/** Parcours « Self Driving and ROS 2 – Learn by Doing! » (4 modules, dans l'ordre). */
+export const selfDrivingTrack: Course[] = [
+  {
+    title: "Self Driving and ROS 2 – Learn by Doing! Odometry & Control",
+    short: "Odometry & Control",
+    instructors: "Antonio Brandi",
+    progress: 44,
+    certificate: "",
+    topics: ["Odométrie", "Commande"],
+    related: { label: "Bumperbot", target: "project-bumperbot" },
+  },
+  {
+    title: "Self Driving and ROS 2 – Learn by Doing! Perception & Vision",
+    short: "Perception & Vision",
+    instructors: "Antonio Brandi",
+    progress: 0,
+    certificate: "",
+    topics: ["Perception", "Vision"],
+  },
+  {
+    title: "Self Driving and ROS 2 – Learn by Doing! Map & Localization",
+    short: "Map & Localization",
+    instructors: "Antonio Brandi",
+    progress: 0,
+    certificate: "",
+    topics: ["Cartographie", "Localisation"],
+  },
+  {
+    title: "Self Driving and ROS 2 – Learn by Doing! Plan & Navigation",
+    short: "Plan & Navigation",
+    instructors: "Antonio Brandi",
+    progress: 0,
+    certificate: "",
+    topics: ["Planification", "Navigation"],
+  },
+];
+
+export const otherCourses: (Course & { icon: "terminal" | "layers" | "arm" })[] = [
+  {
+    title: "Computer Science & Robotics – Learn by Doing! Linux to ROS 2",
+    short: "De Linux à ROS 2",
+    instructors: "Antonio Brandi, Jonathan Cacace",
+    progress: 0,
+    certificate: "",
+    topics: ["Linux", "ROS 2"],
+    icon: "terminal",
+  },
+  {
+    title: "ROS 2 Jazzy: Complete Robotics Developer Course",
+    short: "ROS 2 Jazzy",
+    instructors: "Mohit Tripathi",
+    progress: 0,
+    certificate: "",
+    topics: ["ROS 2 Jazzy", "Développement robotique"],
+    icon: "layers",
+  },
+  {
+    title: "Robotics and ROS 2 – Learn by Doing! Manipulators",
+    short: "Manipulateurs",
+    instructors: "Antonio Brandi",
+    progress: 0,
+    certificate: "",
+    topics: ["Bras robotiques", "ROS 2"],
+    icon: "arm",
+  },
+];

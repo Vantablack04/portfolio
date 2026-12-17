@@ -2,6 +2,7 @@ import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { About } from "./components/About";
 import { Cursor, Nav, Preloader, ScrollProgress, useSmoothScroll } from "./components/Chrome";
+import { Awards } from "./components/Awards";
 import { Contact } from "./components/Contact";
 import { Flagship } from "./components/Flagship";
 import { Hero } from "./components/Hero";
@@ -26,6 +27,7 @@ export default function App() {
         <Flagship />
         <Projects />
         <Skills />
+        <Awards />
         <Contact />
       </main>
     </>

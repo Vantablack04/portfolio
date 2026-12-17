@@ -8,7 +8,7 @@ import { Magnetic, Reveal, SplitText } from "./ui/primitives";
 
 export function Contact() {
   const links = [
-    { href: site.links.linkedin, label: "LinkedIn", sub: "linkedin.com/in/fortune-ngoma", icon: LinkedinIcon, show: true },
+    { href: site.links.linkedin, label: "LinkedIn", sub: "linkedin.com/in/fortune-ngoma-292124363", icon: LinkedinIcon, show: true },
     { href: site.links.github, label: "GitHub", sub: "github.com/Vantablack04", icon: GithubIcon, show: true },
     { href: `tel:${site.links.phone.replace(/\s/g, "")}`, label: "Téléphone", sub: site.links.phone, icon: Phone, show: !!site.links.phone },
   ].filter((l) => l.show);
@@ -30,7 +30,7 @@ export function Contact() {
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal>
           <div className="mb-6 flex items-center gap-3 font-mono text-xs tracking-[0.25em] text-cyan uppercase">
-            <span className="text-slate-500">06</span>
+            <span className="text-slate-500">07</span>
             <span className="h-px w-10 bg-gradient-to-r from-cyan to-transparent" />
             Contact
           </div>
