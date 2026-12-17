@@ -1,5 +1,6 @@
+import type React from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Award as AwardIcon, CalendarDays, Car, Check, Cog, Hourglass, Layers, MapPin, Maximize2, Terminal, Trophy, X } from "lucide-react";
+import { ArrowRight, Award as AwardIcon, CalendarDays, Car, Check, ChevronLeft, ChevronRight, Cog, Hourglass, Layers, MapPin, Maximize2, Terminal, Trophy, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { award, otherCourses, selfDrivingTrack, type Course } from "../data/content";
 import { scrollToId } from "./Chrome";
@@ -43,36 +44,80 @@ function Ring({ c, label, color = "#22d3ee" }: { c: Course; label: ReactNode; co
   );
 }
 
-function Lightbox({ open, onClose }: { open: boolean; onClose: () => void }) {
+type Slide = { src: string; alt: string; title: string; caption: string; credit?: string };
+
+const SLIDES: Slide[] = [
+  ...award.gallery.map((g, k) => ({
+    src: g.src,
+    alt: `Honoris Day ${award.date} : ${g.title.toLowerCase()}`,
+    title: `${String(k + 1).padStart(2, "0")} · ${g.title}`,
+    caption: g.caption,
+    credit: g.credit,
+  })),
+  {
+    src: award.image,
+    alt: `${award.certificate} décerné à Fortune NGOMA`,
+    title: `${String(award.gallery.length + 1).padStart(2, "0")} · Le certificat`,
+    caption: `${award.certificate} · ${award.title}`,
+  },
+];
+const CERT_INDEX = SLIDES.length - 1;
+
+function Lightbox({ index, onChange }: { index: number | null; onChange: (i: number | null) => void }) {
+  const open = index !== null;
   useEffect(() => {
     if (!open) return;
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onChange(null);
+      if (e.key === "ArrowRight") onChange(((index ?? 0) + 1) % SLIDES.length);
+      if (e.key === "ArrowLeft") onChange(((index ?? 0) - 1 + SLIDES.length) % SLIDES.length);
+    };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [open, onClose]);
+  }, [open, index, onChange]);
+  const s = index !== null ? SLIDES[index] : null;
+  const nav = (d: number) => (e: React.MouseEvent) => {
+    e.stopPropagation();
+    onChange(((index ?? 0) + d + SLIDES.length) % SLIDES.length);
+  };
   return (
     <AnimatePresence>
-      {open && (
+      {s && (
         <motion.div
-          className="fixed inset-0 z-[100] grid place-items-center bg-ink-950/90 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-ink-950/92 p-4 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={onClose}
+          onClick={() => onChange(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={award.certificate}
+          aria-label="Honoris Day en images"
         >
-          <motion.img
-            src={award.image}
-            alt={`${award.certificate} décerné à Fortune NGOMA`}
-            className="max-h-[88vh] w-auto max-w-full rounded-xl shadow-2xl shadow-amber/20"
-            initial={{ scale: 0.92, y: 20 }}
-            animate={{ scale: 1, y: 0 }}
-            exit={{ scale: 0.95, opacity: 0, transition: { duration: 0.2 } }}
-            transition={{ type: "spring", stiffness: 220, damping: 24 }}
-          />
-          <button onClick={onClose} className="absolute top-5 right-5 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-white/20" aria-label="Fermer">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={s.src}
+              src={s.src}
+              alt={s.alt}
+              className="max-h-[78vh] w-auto max-w-full rounded-xl shadow-2xl shadow-amber/20"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.15 } }}
+              transition={{ duration: 0.3 }}
+              onClick={(e) => e.stopPropagation()}
+            />
+          </AnimatePresence>
+          <div className="max-w-2xl text-center" onClick={(e) => e.stopPropagation()}>
+            <div className="font-mono text-xs tracking-wider text-amber uppercase">{s.title}</div>
+            <div className="mt-1 text-sm text-slate-300">{s.caption}</div>
+            {s.credit && <div className="mt-1 text-[11px] text-slate-500">Photo : {s.credit}</div>}
+          </div>
+          <button onClick={nav(-1)} className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20 md:left-6" aria-label="Photo précédente">
+            <ChevronLeft size={22} />
+          </button>
+          <button onClick={nav(1)} className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-white/10 p-3 text-white transition hover:bg-white/20 md:right-6" aria-label="Photo suivante">
+            <ChevronRight size={22} />
+          </button>
+          <button onClick={() => onChange(null)} className="absolute top-5 right-5 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-white/20" aria-label="Fermer">
             <X size={20} />
           </button>
         </motion.div>
@@ -82,7 +127,7 @@ function Lightbox({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 export function Awards() {
-  const [open, setOpen] = useState(false);
+  const [idx, setIdx] = useState<number | null>(null);
   const all = [...selfDrivingTrack, ...otherCourses];
   const inProgress = all.filter((c) => !c.certificate && c.progress > 0).length;
   const certified = all.filter((c) => c.certificate).length;
@@ -101,7 +146,7 @@ export function Awards() {
         {/* ───────── Distinction ───────── */}
         <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <Reveal>
-            <button onClick={() => setOpen(true)} className="group relative block w-full cursor-zoom-in text-left" aria-label="Agrandir le certificat">
+            <button onClick={() => setIdx(CERT_INDEX)} className="group relative block w-full cursor-zoom-in text-left" aria-label="Agrandir le certificat">
               <div className="absolute -inset-5 -z-10 rounded-[2rem] bg-gradient-to-br from-amber/40 via-pink/15 to-violet/30 opacity-60 blur-3xl transition duration-700 group-hover:opacity-90" />
               <motion.div
                 className="relative overflow-hidden rounded-2xl border border-amber/30 bg-ink-900 p-2 shadow-2xl shadow-black/50"
@@ -155,17 +200,22 @@ export function Awards() {
                 Meilleur étudiant congolais <span className="text-gradient-warm">en sciences & techniques</span>
               </h3>
               <p className="mt-5 leading-relaxed text-mist">
-                Lors de l'{award.event.split(" · ")[1]}, organisé par l'UESCOM, j'ai reçu le certificat d'excellence académique dans la catégorie
-                Sciences & Techniques. Ce prix distingue les étudiants congolais du Maroc ; je l'ai obtenu avec une moyenne générale de 17,77/20 en
-                2<sup>e</sup> année du cycle ingénieur Robotique & Cobotique à l'Université Euro-Méditerranéenne de Fès.
+                Le {award.date}, à l'{award.venue}, l'UESCOM (Union des Étudiants & Stagiaires Congolais au Maroc) célébrait la 3<sup>e</sup> édition
+                de son Honoris Day, sous le patronage du {award.patron}. J'y ai reçu le Prix d'excellence académique dans la catégorie Sciences &
+                Techniques.
+              </p>
+              <p className="mt-3 leading-relaxed text-mist">
+                Ce prix distingue les étudiants congolais du Maroc ayant obtenu au moins {award.threshold}/20 de moyenne générale sur l'année{" "}
+                {award.academicYear.replace("-", "–")}. J'ai terminé cette année, ma 2<sup>e</sup> du cycle ingénieur Robotique & Cobotique à l'UEMF,
+                avec <span className="text-amber">17,77/20</span>, à la première place de ma promotion.
               </p>
             </Reveal>
 
             <Reveal delay={0.1}>
               <div className="mt-7 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-amber/20 bg-amber/15">
                 {[
-                  { v: <Counter to={award.average} decimals={2} suffix="/20" />, l: "moyenne générale" },
-                  { v: <>2<sup className="text-base">e</sup> année</>, l: "cycle ingénieur" },
+                  { v: <Counter to={award.average} decimals={2} suffix="/20" />, l: `moyenne ${award.academicYear}` },
+                  { v: <>1<sup className="text-base">er</sup></>, l: "de ma promotion" },
                   { v: <>UMB #3</>, l: "Honoris Day" },
                 ].map((s, i) => (
                   <div key={i} className="bg-ink-950/90 px-4 py-4">
@@ -183,6 +233,45 @@ export function Awards() {
               </figure>
             </Reveal>
           </div>
+        </div>
+
+        {/* ───────── La cérémonie en images ───────── */}
+        <div className="mt-24">
+          <Reveal>
+            <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-amber uppercase">
+              <span className="h-px w-8 bg-amber/60" /> Honoris Day · la cérémonie en images
+            </div>
+          </Reveal>
+          <ol className="mt-6 grid gap-4 lg:grid-cols-[1.45fr_1fr_1fr]">
+            {award.gallery.map((g, k) => (
+              <Reveal key={g.src} delay={0.08 * k}>
+                <li className="h-full">
+                  <button
+                    onClick={() => setIdx(k)}
+                    className="group relative block h-72 w-full cursor-zoom-in overflow-hidden rounded-2xl border border-white/10 text-left md:h-[380px]"
+                    aria-label={`Agrandir : ${g.title}`}
+                  >
+                    <img
+                      src={g.src}
+                      width={g.w}
+                      height={g.h}
+                      alt={`Honoris Day : ${g.title.toLowerCase()}`}
+                      loading="lazy"
+                      className={`h-full w-full object-cover transition duration-700 group-hover:scale-105 ${k === 2 ? "object-[50%_40%]" : "object-center"}`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink-950/95 via-ink-950/20 to-transparent" />
+                    <span className="absolute top-4 left-4 rounded-full bg-ink-950/70 px-3 py-1 font-mono text-[11px] text-amber backdrop-blur">
+                      {String(k + 1).padStart(2, "0")} · {g.time}
+                    </span>
+                    <div className="absolute inset-x-0 bottom-0 p-5">
+                      <div className="font-display text-lg font-semibold text-white">{g.title}</div>
+                      <div className="mt-1 text-sm leading-snug text-slate-300">{g.caption}</div>
+                    </div>
+                  </button>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
         </div>
 
         {/* ───────── Formations en ligne ───────── */}
@@ -293,7 +382,7 @@ export function Awards() {
         </div>
       </div>
 
-      <Lightbox open={open} onClose={() => setOpen(false)} />
+      <Lightbox index={idx} onChange={setIdx} />
     </section>
   );
 }

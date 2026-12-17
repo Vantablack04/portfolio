@@ -307,16 +307,50 @@ export const marquee = [
 export const award = {
   title: "Meilleur étudiant congolais en sciences & techniques",
   certificate: "Certificat d'excellence académique",
-  org: "UESCOM · Union des Étudiants et Stagiaires Congolais au Maroc",
+  org: "UESCOM · Union des Étudiants & Stagiaires Congolais au Maroc",
   event: "UESCOM Mwana Mboka · Honoris Day, UMB Édition 3",
+  patron: "Think Tank RDC Stratégie Maroc",
+  venue: "Hôtel Ibis, Rabat",
   place: "Rabat",
   date: "12 décembre 2026",
   average: 17.77,
-  context: "Obtenue en 2e année du cycle ingénieur Robotique & Cobotique à l'Université Euro-Méditerranéenne de Fès",
+  /** Année académique prise en compte et seuil d'éligibilité. */
+  academicYear: "2025-2026",
+  threshold: 14,
+  context: "2e année du cycle ingénieur Robotique & Cobotique, Université Euro-Méditerranéenne de Fès",
   quote:
     "Pour son parcours académique remarquable, son sérieux et sa persévérance, qui font honneur à la communauté estudiantine congolaise au Maroc.",
+  trophy: "Prix décerné à NGOMA Fortune pour honorer la rigueur et la discipline académique dont il a fait preuve.",
   image: "awards/excellence-uescom-2026.webp",
   imageSize: { w: 1254, h: 904 },
+  /** La cérémonie en images, dans l'ordre chronologique. */
+  gallery: [
+    {
+      src: "awards/honoris-day-cadre.webp",
+      w: 1280,
+      h: 853,
+      time: "17 h 00",
+      title: "Le cadre",
+      caption: "Honoris Day, 3e édition, sous le patronage du Think Tank RDC Stratégie Maroc.",
+      credit: "AL & MBT Photographie",
+    },
+    {
+      src: "awards/honoris-day-trophee.webp",
+      w: 660,
+      h: 880,
+      time: "La remise",
+      title: "Le trophée",
+      caption: "« Pour honorer la rigueur et la discipline académique dont il a fait preuve. »",
+    },
+    {
+      src: "awards/honoris-day-portrait.webp",
+      w: 900,
+      h: 1080,
+      time: "Après",
+      title: "Le souvenir",
+      caption: "Trophée et certificat en main, à l'issue de la cérémonie.",
+    },
+  ],
 };
 
 export type Course = {
