@@ -13,7 +13,9 @@
   body { font-family: "Inter Variable", sans-serif; color: var(--ink); font-size: 9.1pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { position: relative; width: 210mm; height: 297mm; padding: 12mm 12mm 9mm; overflow: hidden; }
   .bar { position: absolute; inset: 0 0 auto 0; height: 4mm; background: linear-gradient(90deg, #22d3ee, #a855f7 60%, #fbbf24); }
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; padding-bottom: 4mm; border-bottom: 1px solid var(--line); }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 6mm; padding-bottom: 4mm; border-bottom: 1px solid var(--line); }
+  .who { display: flex; align-items: center; gap: 5mm; }
+  .photo { width: 26mm; height: 26mm; border-radius: 50%; object-fit: cover; object-position: 50% 50%; flex-shrink: 0; padding: 0.7mm; background: linear-gradient(135deg, #22d3ee, #a855f7 60%, #fbbf24); }
   h1 { font-family: "Space Grotesk Variable", sans-serif; font-size: 27pt; line-height: 1; letter-spacing: -0.02em; font-weight: 700; }
   h1 span { color: var(--cyan); }
   .title { margin-top: 2mm; font-size: 10.5pt; font-weight: 600; }
@@ -59,10 +61,13 @@
 <div class="page">
   <div class="bar"></div>
   <header>
-    <div>
+    <div class="who">
+      <img class="photo" src="photo.webp" alt="Fortune NGOMA" />
+      <div>
       <h1>Fortune <span>NGOMA</span></h1>
       <div class="title">Élève-ingénieur Robotique &amp; Cobotique · robotique autonome &amp; IA embarquée</div>
-      <div class="seek">Recherche un <b>stage de fin d'études (PFE) de 4 à 6 mois, dès février 2027</b></div>
+      <div class="seek">Recherche un <b>stage PFE de 4 à 6 mois, dès février&nbsp;2027</b></div>
+      </div>
     </div>
     <div class="contact">
       <a href="mailto:fobangoma72@gmail.com">fobangoma72@gmail.com</a><br />
