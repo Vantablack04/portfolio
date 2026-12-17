@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>CV — Fortune NGOMA</title>
+<style>
+  @import url("../node_modules/@fontsource-variable/inter/index.css");
+  @import url("../node_modules/@fontsource-variable/space-grotesk/index.css");
+  @page { size: A4; margin: 0; }
+  :root { --ink: #0b1220; --muted: #4b5563; --line: #e5e7eb; --cyan: #0891b2; --violet: #7c3aed; --amber: #d97706; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: "Inter Variable", sans-serif; color: var(--ink); font-size: 9.1pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 210mm; height: 297mm; padding: 12mm 12mm 9mm; overflow: hidden; }
+  .bar { position: absolute; inset: 0 0 auto 0; height: 4mm; background: linear-gradient(90deg, #22d3ee, #a855f7 60%, #fbbf24); }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; padding-bottom: 4mm; border-bottom: 1px solid var(--line); }
+  h1 { font-family: "Space Grotesk Variable", sans-serif; font-size: 27pt; line-height: 1; letter-spacing: -0.02em; font-weight: 700; }
+  h1 span { color: var(--cyan); }
+  .title { margin-top: 2mm; font-size: 10.5pt; font-weight: 600; }
+  .seek { margin-top: 1mm; color: var(--muted); font-size: 9pt; }
+  .seek b { color: var(--violet); font-weight: 600; }
+  .contact { text-align: right; font-size: 8.4pt; line-height: 1.6; color: var(--muted); white-space: nowrap; }
+  .contact a { color: var(--ink); text-decoration: none; }
+  .contact .pf { color: var(--cyan); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 55mm; gap: 7mm; margin-top: 4.5mm; }
+  h2 { font-family: "Space Grotesk Variable", sans-serif; font-size: 9.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); font-weight: 700; margin: 0 0 2.2mm; display: flex; align-items: center; gap: 2.5mm; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  section { margin-bottom: 4mm; }
+  p.lead { color: #1f2937; }
+  .item { margin-bottom: 2.4mm; }
+  .item:last-child { margin-bottom: 0; }
+  .row { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+  .row h3 { font-size: 9.6pt; font-weight: 650; }
+  .date { font-size: 8.2pt; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .org { font-size: 8.4pt; color: var(--violet); font-weight: 500; margin-top: 0.3mm; }
+  ul { margin-top: 1.2mm; padding-left: 3.6mm; }
+  li { margin-bottom: 0.5mm; }
+  li::marker { color: var(--cyan); }
+  .tags { margin-top: 1.2mm; display: flex; flex-wrap: wrap; gap: 1.2mm; }
+  .tags span { font-size: 7.4pt; padding: 0.3mm 1.8mm; border-radius: 99px; background: #ecfeff; color: #0e7490; }
+  .num { color: var(--cyan); font-weight: 650; white-space: nowrap; }
+  aside section { margin-bottom: 4.4mm; }
+  .sk h4 { font-size: 8.6pt; font-weight: 650; margin-top: 1.8mm; }
+  .sk h4:first-of-type { margin-top: 0; }
+  .sk p { color: #374151; font-size: 8.4pt; }
+  .edu { margin-bottom: 2.4mm; }
+  .edu h4 { font-size: 8.8pt; font-weight: 650; line-height: 1.3; }
+  .edu div { font-size: 8.1pt; color: var(--muted); }
+  .lang { display: grid; grid-template-columns: 1fr auto; row-gap: 1.2mm; font-size: 8.6pt; align-items: center; }
+  .meter { grid-column: 1 / -1; height: 1.3mm; background: #f1f5f9; border-radius: 99px; overflow: hidden; margin-top: -0.6mm; }
+  .meter i { display: block; height: 100%; background: linear-gradient(90deg, #22d3ee, #a855f7); border-radius: 99px; }
+  .soft { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+  .soft span { font-size: 7.8pt; padding: 0.4mm 2mm; border: 1px solid var(--line); border-radius: 99px; }
+  .note { font-size: 7.8pt; color: var(--muted); }
+  footer { position: absolute; left: 13mm; right: 13mm; bottom: 7mm; font-size: 7.4pt; color: #9ca3af; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar"></div>
+  <header>
+    <div>
+      <h1>Fortune <span>NGOMA</span></h1>
+      <div class="title">Élève-ingénieur Robotique &amp; Cobotique · robotique autonome &amp; IA embarquée</div>
+      <div class="seek">Recherche un <b>stage de fin d'études (PFE) de 4 à 6 mois, dès février 2027</b></div>
+    </div>
+    <div class="contact">
+      <a href="mailto:fobangoma72@gmail.com">fobangoma72@gmail.com</a><br />
+      Fès, Maroc<br />
+      <a href="https://linkedin.com/in/fortune-ngoma">linkedin.com/in/fortune-ngoma</a><br />
+      <a href="https://github.com/Vantablack04">github.com/Vantablack04</a><br />
+      <a class="pf" href="https://vantablack04.github.io/portfolio/">vantablack04.github.io/portfolio</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <main>
+      <section>
+        <h2>Profil</h2>
+        <p class="lead">
+          Élève-ingénieur en dernière année à l'UEMF (EIDIA), je conçois des robots mobiles de bout en bout&nbsp;: perception par vision et IA
+          embarquée, navigation sous ROS&nbsp;2, commande et optimisation. J'aime les résultats mesurés et reproductibles, et j'ai l'habitude de
+          travailler en équipe, y compris comme chef de projet. Je souhaite mettre cette rigueur au service d'une équipe industrielle ou de
+          recherche et continuer à progresser à ses côtés.
+        </p>
+      </section>
+
+      <section>
+        <h2>Expérience</h2>
+        <div class="item">
+          <div class="row"><h3>Stagiaire de recherche (PFA) · Contrôleur flou optimisé par PSO</h3><span class="date">Juin – Août 2026</span></div>
+          <div class="org">Laboratoire des Mathématiques et de Science des Données (LMSD), USMBA, Fès</div>
+          <ul>
+            <li>Optimisation par essaim particulaire de <span class="num">15 paramètres</span> d'un contrôleur flou de Mamdani (25 règles) de suivi de personne, en simulation déterministe avec latence, bruit et dynamique des actionneurs.</li>
+            <li>Coût réduit de <span class="num">87 %</span> (fonctions trapézoïdales) et <span class="num">92 %</span> (mixtes) à l'entraînement, environ <span class="num">95 %</span> en validation.</li>
+            <li>Validation sur <span class="num">6 scénarios</span> sans perte de cible ni collision&nbsp;; reproductibilité garantie par Common Random Numbers.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="row"><h3>Bureau exécutif · Responsable IT &amp; Finances</h3><span class="date">Fév. 2025 – Fév. 2026</span></div>
+          <div class="org">UESCOM (Union des Étudiants &amp; Stagiaires Congolais au Maroc), section Fès</div>
+          <ul>
+            <li>Gestion des outils numériques pour plus de <span class="num">100 membres</span> et suivi budgétaire des événements.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projets</h2>
+        <div class="item">
+          <div class="row"><h3>PV-CLIP · Robot mobile de détection de chutes</h3><span class="date">2026 · équipe de 3</span></div>
+          <ul>
+            <li>Détection sans dataset de chutes&nbsp;: YOLO11-Pose, DeepSORT, CLIP ViT-B/32 en zero-shot et décision temporelle sur 4 trames.</li>
+            <li>Déploiement TensorRT (INT8/FP16) sur Jetson Orin Nano&nbsp;: latence estimée <span class="num">&lt; 120 ms</span> contre &lt; 300 ms en FP32&nbsp;; arrêt du robot sur chute confirmée (ROS&nbsp;2, Arduino).</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="row"><h3>HospiBot · Navigation hospitalière</h3><span class="date">2026 · chef de projet, équipe de 4</span></div>
+          <ul>
+            <li>Robot de guidage vers 8 services (TurtleBot3, Nav2, SLAM Toolbox) simulé sous Gazebo.</li>
+            <li>Passerelle Flask–ROS&nbsp;2 de <span class="num">15 endpoints REST</span>, application Android et tableau de bord web.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="row"><h3>Suivi de personne par logique floue (projet EIDIA)</h3><span class="date">2026</span></div>
+          <ul>
+            <li>Détection YOLOv8, suivi ByteTrack et fusion LiDAR 2D + caméra RGB sous ROS&nbsp;2&nbsp;; contrôleur de Mamdani 5×5 sous MATLAB/Simulink, à l'origine du stage LMSD.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="row"><h3>Autres projets ROS&nbsp;2</h3><span class="date">2025 – 2026</span></div>
+          <ul>
+            <li><b>ROS&nbsp;2 Fleet Lab</b>&nbsp;: 10 paquets, interfaces sur mesure, serveurs d'action, flotte de robots hétérogènes avec arrêt d'urgence.</li>
+            <li><b>Bumperbot</b>&nbsp;: robot différentiel de l'URDF/Xacro à la commande des roues (ros2_control, Gazebo, Python et C++).</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="sk">
+        <h2>Compétences</h2>
+        <h4>Robotique</h4>
+        <p>ROS&nbsp;2 (Humble), Nav2, SLAM Toolbox, Gazebo, ros2_control, URDF/Xacro, fusion LiDAR-caméra</p>
+        <h4>Systèmes embarqués</h4>
+        <p>NVIDIA Jetson Orin Nano, Raspberry Pi, Arduino</p>
+        <h4>Vision &amp; IA</h4>
+        <p>OpenCV, YOLO, DeepSORT, ByteTrack, CLIP, PyTorch, TensorRT (INT8/FP16)</p>
+        <h4>Commande &amp; optimisation</h4>
+        <p>PID, logique floue (Mamdani), PSO, simulation et validation par scénarios</p>
+        <h4>Programmation &amp; outils</h4>
+        <p>Python, C/C++, MATLAB/Simulink, Flask (API REST), Git, Linux</p>
+      </section>
+
+      <section>
+        <h2>Formation</h2>
+        <div class="edu"><h4>Cycle ingénieur Robotique &amp; Cobotique</h4><div>UEMF – EIDIA, Fès · 2024 – 2027</div></div>
+        <div class="edu"><h4>Classes préparatoires intégrées</h4><div>UEMF, Fès · 2022 – 2024</div></div>
+        <div class="edu"><h4>Baccalauréat scientifique (Maths‑Physique)</h4><div>Kinshasa, RD Congo · 2022</div></div>
+      </section>
+
+      <section>
+        <h2>Langues</h2>
+        <div class="lang">
+          <span>Français</span><b>C2</b><div class="meter"><i style="width:100%"></i></div>
+          <span>Anglais</span><b>B2</b><div class="meter"><i style="width:70%"></i></div>
+          <span>Espagnol</span><b>A2</b><div class="meter"><i style="width:35%"></i></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Savoir-être</h2>
+        <div class="soft">
+          <span>Rigueur</span><span>Esprit d'analyse</span><span>Travail en équipe</span><span>Gestion de projet</span><span>Autonomie</span><span>Sens des responsabilités</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Démos</h2>
+        <p class="note">Démos interactives de chaque projet (simulation PSO, contrôleur flou, détection de chute…) sur mon portfolio&nbsp;:
+          <a style="color:var(--cyan);text-decoration:none;font-weight:600" href="https://vantablack04.github.io/portfolio/">vantablack04.github.io/portfolio</a></p>
+      </section>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

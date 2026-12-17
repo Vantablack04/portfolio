@@ -1,8 +1,10 @@
-import { Bot, BrainCircuit, Code2, Eye, Globe, Wrench } from "lucide-react";
+import { motion } from "motion/react";
+import { Bot, BrainCircuit, Code2, Cpu, Eye, Wrench } from "lucide-react";
 import { skills } from "../data/content";
+import { site } from "../data/site";
 import { Reveal, SectionHeading, Spotlight } from "./ui/primitives";
 
-const ICONS = { bot: Bot, brain: BrainCircuit, eye: Eye, code: Code2, globe: Globe, wrench: Wrench };
+const ICONS = { bot: Bot, brain: BrainCircuit, eye: Eye, code: Code2, cpu: Cpu, wrench: Wrench };
 const COLORS = ["#22d3ee", "#a855f7", "#34d399", "#fbbf24", "#f472b6"];
 
 export function Skills() {
@@ -21,7 +23,7 @@ export function Skills() {
             const Icon = ICONS[g.icon];
             const c = COLORS[i % COLORS.length];
             return (
-              <Reveal key={g.title} delay={(i % 3) * 0.08} className={i === 0 ? "lg:row-span-2" : ""}>
+              <Reveal key={g.title} delay={(i % 3) * 0.08}>
                 <Spotlight tilt className="glass h-full rounded-2xl p-6">
                   <div className="flex items-center gap-3">
                     <div className="grid h-11 w-11 place-items-center rounded-xl" style={{ background: c + "1f", color: c }}>
@@ -48,17 +50,38 @@ export function Skills() {
             );
           })}
           <Reveal delay={0.16}>
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-dashed border-white/15 p-6">
+            <div className="flex h-full flex-col gap-6 rounded-2xl border border-dashed border-white/15 p-6">
               <div>
-                <h3 className="font-display text-lg font-semibold text-white">Langues & savoir-être</h3>
-                <p className="mt-3 text-sm leading-relaxed text-mist">
-                  Rigueur expérimentale, autonomie, rédaction technique, coordination d'équipe et communication avec un encadrant de
-                  recherche.
-                </p>
+                <h3 className="font-display text-lg font-semibold text-white">Langues</h3>
+                <div className="mt-4 space-y-3">
+                  {site.languages.map((l) => (
+                    <div key={l.name}>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-slate-200">{l.name}</span>
+                        <span className="font-mono text-xs text-cyan">{l.level}</span>
+                      </div>
+                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/5">
+                        <motion.div
+                          className="h-full rounded-full bg-gradient-to-r from-cyan to-violet"
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${l.pct}%` }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
-                <span className="rounded-full border border-white/10 px-3 py-1">Français</span>
-                <span className="rounded-full border border-white/10 px-3 py-1">Anglais technique</span>
+              <div>
+                <h3 className="font-display text-lg font-semibold text-white">Savoir-être</h3>
+                <div className="mt-3 flex flex-wrap gap-2 text-[13px] text-slate-300">
+                  {["Rigueur", "Esprit d'analyse", "Travail en équipe", "Gestion de projet", "Autonomie", "Sens des responsabilités"].map((q) => (
+                    <span key={q} className="rounded-full border border-white/10 px-3 py-1">
+                      {q}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </Reveal>

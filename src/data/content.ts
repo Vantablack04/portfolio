@@ -2,7 +2,7 @@
 // Pour remplacer une animation par une vraie vidéo de démo : dépose le fichier
 // dans /public/videos puis renseigne `video: "videos/mon-fichier.mp4"` sur le projet.
 
-export type ProjectId = "pso" | "hospibot" | "fleet" | "bumperbot";
+export type ProjectId = "pso" | "hospibot" | "fleet" | "bumperbot" | "pvclip";
 
 export interface JourneyStep {
   id: string;
@@ -48,13 +48,13 @@ export const journey: JourneyStep[] = [
   {
     id: "eidia",
     index: "03",
-    period: "2025 – 2026",
+    period: "2026",
     phase: "Projet universitaire",
     title: "Suivi de personne par contrôleur flou de Mamdani",
     place: "Projet de groupe · EIDIA",
-    text: "Une caméra monoculaire suffit : Depth Anything V2 estime la profondeur, YOLOv8-pose localise le torse, et un contrôleur de Mamdani 5×5 (25 règles) convertit distance et angle en vitesse et rotation. Les réglages étaient faits à la main.",
+    text: "Un robot qui suit une personne grâce à la logique floue : détection YOLOv8, suivi ByteTrack, fusion LiDAR 2D + caméra RGB, sous ROS 2 et MATLAB/Simulink. Le contrôleur de Mamdani 5×5 (25 règles) convertit distance et angle en vitesse et rotation, avec des réglages faits à la main.",
     bridge: "Le réglage manuel fonctionnait, sans garantie d'optimalité : c'est la question que reprend le stage.",
-    tags: ["Logique floue", "YOLOv8-pose", "Depth Anything V2", "Python"],
+    tags: ["Logique floue", "YOLOv8", "ByteTrack", "Fusion LiDAR-caméra", "Simulink"],
     project: "pso",
     accent: "violet",
   },
@@ -66,14 +66,27 @@ export const journey: JourneyStep[] = [
     title: "Optimisation par essaim particulaire (PSO) du contrôleur flou",
     place: "LMSD · Université Sidi Mohamed Ben Abdellah, Fès",
     text: "Suite directe du projet EIDIA : simulation réaliste en boucle fermée (FOV ±33°, latence 0,3 s, bruit, actionneurs), PSO sur 15 paramètres, résultats reproductibles. Coût de suivi −92 % et zéro collision.",
-    bridge: "L'optimisation est validée en simulation. L'étape suivante : maîtriser la chaîne matérielle jusqu'aux roues.",
+    bridge: "L'optimisation est validée en simulation. Il faut maintenant faire tourner l'intelligence sur le robot lui-même : direction l'embarqué.",
     tags: ["PSO", "Simulation", "Optimisation", "Recherche"],
     project: "pso",
     accent: "amber",
   },
   {
-    id: "bumperbot",
+    id: "pvclip",
     index: "05",
+    period: "2026",
+    phase: "IA embarquée",
+    title: "PV-CLIP : un robot qui détecte les chutes",
+    place: "Projet d'équipe · 3 personnes",
+    text: "Détecter une chute sans aucun jeu de données de chutes : YOLO11-Pose, DeepSORT et CLIP en zero-shot, puis une décision temporelle sur 4 trames. Le modèle est optimisé avec TensorRT sur Jetson Orin Nano, et le robot s'arrête dès qu'une chute est confirmée.",
+    bridge: "L'IA tourne sur la carte embarquée. Pour aller jusqu'aux moteurs, il faut maîtriser la commande des roues.",
+    tags: ["Jetson Orin Nano", "TensorRT", "CLIP", "YOLO11-Pose", "ROS 2"],
+    project: "pvclip",
+    accent: "cyan",
+  },
+  {
+    id: "bumperbot",
+    index: "06",
     period: "Nov. 2026",
     phase: "Approfondissement",
     title: "Bumperbot : du modèle URDF à la commande des roues",
@@ -105,6 +118,29 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "pvclip",
+    title: "PV-CLIP",
+    subtitle: "Robot mobile de détection de chutes, en IA embarquée",
+    period: "2026",
+    role: "Projet d'équipe · 3 personnes",
+    summary:
+      "Comment détecter une chute sans disposer d'un seul exemple de chute pour l'entraînement ? En combinant l'estimation de pose, le suivi multi-personnes et un modèle vision-langage interrogé en zero-shot. Le tout tourne sur une carte embarquée et arrête le robot dès qu'une chute est confirmée.",
+    highlights: [
+      "Chaîne YOLO11-Pose → DeepSORT → CLIP ViT-B/32 en zero-shot, sans dataset de chutes",
+      "Décideur temporel sur 4 trames pour écarter les fausses alertes",
+      "Déploiement TensorRT (INT8 / FP16) sur NVIDIA Jetson Orin Nano : latence estimée < 120 ms, contre < 300 ms en FP32",
+      "Arrêt du robot sur chute confirmée, via ROS 2 et Arduino",
+    ],
+    stack: ["Jetson Orin Nano", "TensorRT", "YOLO11-Pose", "DeepSORT", "CLIP", "PyTorch", "ROS 2", "Arduino"],
+    metrics: [
+      { value: "< 120 ms", label: "latence estimée" },
+      { value: "0", label: "image de chute à l'entraînement" },
+      { value: "4", label: "trames pour décider" },
+    ],
+    repo: "",
+    accent: "#22d3ee",
+  },
+  {
     id: "hospibot",
     title: "HospiBot",
     subtitle: "Navigation autonome en milieu hospitalier",
@@ -115,7 +151,7 @@ export const projects: Project[] = [
     highlights: [
       "Monde Gazebo hospitalier sur mesure, LiDAR 360° et TurtleBot3",
       "Cartographie en ligne (SLAM Toolbox) puis navigation Nav2 avec costmaps et comportements de récupération",
-      "API Flask qui fait le pont avec ROS 2 (rclpy) : commande manuelle, envoi vers une destination, télémétrie",
+      "Passerelle Flask–ROS 2 de 15 endpoints REST : commande manuelle, envoi vers une destination, télémétrie",
       "Interfaces web et Android avec mode utilisateur et mode administrateur",
     ],
     stack: ["ROS 2 Humble", "Nav2", "SLAM Toolbox", "Gazebo 11", "RViz2", "Flask", "Python", "Android"],
@@ -202,7 +238,7 @@ export const pso = {
 
 export interface SkillGroup {
   title: string;
-  icon: "bot" | "brain" | "eye" | "code" | "globe" | "wrench";
+  icon: "bot" | "brain" | "eye" | "code" | "cpu" | "wrench";
   items: { name: string; usedIn: string[] }[];
 }
 
@@ -211,12 +247,30 @@ export const skills: SkillGroup[] = [
     title: "Robotique & ROS 2",
     icon: "bot",
     items: [
-      { name: "ROS 2 Humble (rclpy, rclcpp)", usedIn: ["HospiBot", "Fleet Lab", "Bumperbot"] },
-      { name: "Nav2 · planification et costmaps", usedIn: ["HospiBot"] },
-      { name: "SLAM Toolbox", usedIn: ["HospiBot"] },
+      { name: "ROS 2 Humble (rclpy, rclcpp)", usedIn: ["HospiBot", "PV-CLIP", "Fleet Lab", "Bumperbot"] },
+      { name: "Nav2 · SLAM Toolbox", usedIn: ["HospiBot"] },
       { name: "Gazebo · RViz2", usedIn: ["HospiBot", "Bumperbot"] },
-      { name: "URDF / Xacro · TF2", usedIn: ["Bumperbot", "HospiBot"] },
-      { name: "ros2_control", usedIn: ["Bumperbot"] },
+      { name: "Fusion LiDAR 2D + caméra", usedIn: ["Projet EIDIA"] },
+      { name: "URDF / Xacro · ros2_control", usedIn: ["Bumperbot"] },
+    ],
+  },
+  {
+    title: "Systèmes embarqués",
+    icon: "cpu",
+    items: [
+      { name: "NVIDIA Jetson Orin Nano", usedIn: ["PV-CLIP"] },
+      { name: "TensorRT (INT8 / FP16)", usedIn: ["PV-CLIP"] },
+      { name: "Arduino · Raspberry Pi", usedIn: ["PV-CLIP"] },
+    ],
+  },
+  {
+    title: "Vision & IA",
+    icon: "eye",
+    items: [
+      { name: "YOLO (v8, 11-Pose) · OpenCV", usedIn: ["PV-CLIP", "Projet EIDIA", "Stage LMSD"] },
+      { name: "Suivi multi-objets : DeepSORT, ByteTrack", usedIn: ["PV-CLIP", "Projet EIDIA"] },
+      { name: "CLIP en zero-shot · PyTorch", usedIn: ["PV-CLIP"] },
+      { name: "Depth Anything V2", usedIn: ["Stage LMSD"] },
     ],
   },
   {
@@ -225,43 +279,23 @@ export const skills: SkillGroup[] = [
     items: [
       { name: "Logique floue (Mamdani)", usedIn: ["Stage LMSD", "Projet EIDIA"] },
       { name: "Optimisation par essaim particulaire", usedIn: ["Stage LMSD"] },
-      { name: "Simulation en boucle fermée", usedIn: ["Stage LMSD"] },
-      { name: "Cinématique différentielle", usedIn: ["Bumperbot"] },
-      { name: "Méthodologie expérimentale (CRN, validation)", usedIn: ["Stage LMSD"] },
+      { name: "PID · cinématique différentielle", usedIn: ["Bumperbot"] },
+      { name: "Simulation et validation par scénarios", usedIn: ["Stage LMSD"] },
     ],
   },
   {
-    title: "Vision par ordinateur",
-    icon: "eye",
-    items: [
-      { name: "YOLOv8-pose (Ultralytics)", usedIn: ["Projet EIDIA", "Stage LMSD"] },
-      { name: "Depth Anything V2", usedIn: ["Projet EIDIA", "Stage LMSD"] },
-      { name: "OpenCV · modèle sténopé", usedIn: ["Stage LMSD"] },
-    ],
-  },
-  {
-    title: "Programmation",
+    title: "Programmation & outils",
     icon: "code",
     items: [
-      { name: "Python · NumPy · scikit-fuzzy", usedIn: ["Stage LMSD", "Fleet Lab"] },
-      { name: "C++", usedIn: ["Bumperbot"] },
+      { name: "Python · C / C++", usedIn: ["Tous les projets"] },
+      { name: "MATLAB / Simulink", usedIn: ["Projet EIDIA"] },
       { name: "Flask · API REST", usedIn: ["HospiBot"] },
-      { name: "HTML / JavaScript", usedIn: ["HospiBot"] },
-    ],
-  },
-  {
-    title: "Outils & méthodes",
-    icon: "wrench",
-    items: [
-      { name: "Linux (Ubuntu) · colcon", usedIn: ["Tous les projets"] },
-      { name: "Git · GitHub", usedIn: ["Tous les projets"] },
-      { name: "Rédaction scientifique · LaTeX", usedIn: ["Stage LMSD"] },
-      { name: "Conduite de projet en équipe", usedIn: ["HospiBot"] },
+      { name: "Linux · Git · LaTeX", usedIn: ["Tous les projets"] },
     ],
   },
 ];
 
 export const marquee = [
-  "ROS 2", "Nav2", "SLAM", "Gazebo", "RViz2", "URDF", "ros2_control", "Python", "C++",
-  "PSO", "Logique floue", "YOLOv8", "Depth Anything V2", "OpenCV", "Flask", "Linux", "Git",
+  "ROS 2", "Nav2", "SLAM", "Gazebo", "Jetson Orin Nano", "TensorRT", "Python", "C++", "PSO",
+  "Logique floue", "YOLO", "CLIP", "DeepSORT", "OpenCV", "PyTorch", "MATLAB / Simulink", "Arduino", "Flask",
 ];

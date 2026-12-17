@@ -3,12 +3,14 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 import { projects, type ProjectId } from "../data/content";
 import { BumperbotDemo } from "./demos/BumperbotDemo";
+import { FallDemo } from "./demos/FallDemo";
 import { FleetDemo } from "./demos/FleetDemo";
 import { HospiDemo } from "./demos/HospiDemo";
 import { GithubIcon } from "./ui/icons";
 import { DemoFrame, Reveal, SectionHeading, Tag } from "./ui/primitives";
 
 const DEMOS: Partial<Record<ProjectId, { el: ReactNode; label: string }>> = {
+  pvclip: { el: <FallDemo />, label: "pv_clip/jetson · tensorrt" },
   hospibot: { el: <HospiDemo />, label: "hospibot/nav2 · slam" },
   fleet: { el: <FleetDemo />, label: "fleet_manager/dashboard" },
   bumperbot: { el: <BumperbotDemo />, label: "bumperbot_controller/teleop" },
@@ -74,6 +76,7 @@ function ProjectRow({ p, i }: { p: (typeof projects)[number]; i: number }) {
               ))}
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
+              {p.repo ? (
               <a
                 href={p.repo}
                 target="_blank"
@@ -83,6 +86,11 @@ function ProjectRow({ p, i }: { p: (typeof projects)[number]; i: number }) {
                 <GithubIcon className="h-4 w-4" /> Voir le dépôt
                 <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
+              ) : (
+                <span className="inline-flex items-center gap-2 rounded-xl border border-dashed border-white/15 px-4 py-2.5 text-sm text-slate-400">
+                  Code non public · démo vidéo à venir
+                </span>
+              )}
             </div>
           </Reveal>
         </div>
@@ -98,8 +106,8 @@ export function Projects() {
         <SectionHeading
           index="04"
           kicker="Projets"
-          title="Des systèmes complets, de la flotte jusqu'aux roues."
-          intro="Chaque démo ci-dessous tourne en direct dans le navigateur et reprend la logique du projet : planification de chemin, gestion de flotte et cinématique différentielle. Elles seront remplacées par les vidéos des robots réels."
+          title="De l'IA embarquée jusqu'aux roues."
+          intro="Chaque démo ci-dessous tourne en direct dans votre navigateur et reprend la logique du projet : détection de chute, planification de chemin, gestion de flotte et cinématique différentielle. En attendant les vidéos des robots réels."
         />
         <div className="space-y-32 md:space-y-44">
           {projects.map((p, i) => (

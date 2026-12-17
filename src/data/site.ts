@@ -8,16 +8,25 @@ export const site = {
   role: "Élève-ingénieur Robotique & Cobotique",
   school: "UEMF – EIDIA",
   location: "Fès, Maroc",
-  // Statut affiché dans le hero et le contact : à ajuster selon ta recherche.
-  availability: "Ouvert aux opportunités · stage de fin d'études (PFE)",
+  origin: "Kinshasa, RD Congo",
+  timezone: "Africa/Casablanca",
+  // Statut affiché dans le hero et le contact.
+  availability: "Disponible pour un stage PFE de 4 à 6 mois · dès février 2027",
+  shortAvailability: "Stage PFE · février 2027",
   links: {
     github: "https://github.com/Vantablack04",
     linkedin: "https://linkedin.com/in/fortune-ngoma",
-    // Laisse vide pour masquer le bouton e-mail (ex. "prenom.nom@domaine.com").
-    email: "",
-    // Chemin d'un CV dans /public (ex. "cv-fortune-ngoma.pdf") ; vide = bouton masqué.
-    cv: "",
+    email: "fobangoma72@gmail.com",
+    // CV général (généré depuis cv/cv.html avec `npm run cv`) ; vide = bouton masqué.
+    cv: "cv-fortune-ngoma.pdf",
   },
+  // Photo de profil : dépose l'image dans /public (ex. "photo.jpg") puis renseigne-la ici.
+  photo: "",
+  languages: [
+    { name: "Français", level: "C2", pct: 100 },
+    { name: "Anglais", level: "B2", pct: 70 },
+    { name: "Espagnol", level: "A2", pct: 35 },
+  ],
 };
 
 export const navItems = [

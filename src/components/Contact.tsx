@@ -1,5 +1,7 @@
-import { ArrowUp, ArrowUpRight, Download, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, Download, Mail } from "lucide-react";
+import { useState } from "react";
 import { site } from "../data/site";
+import { useLocalTime } from "../lib/useLocalTime";
 import { scrollToId } from "./Chrome";
 import { GithubIcon, LinkedinIcon } from "./ui/icons";
 import { Magnetic, Reveal, SplitText } from "./ui/primitives";
@@ -8,8 +10,18 @@ export function Contact() {
   const links = [
     { href: site.links.linkedin, label: "LinkedIn", sub: "linkedin.com/in/fortune-ngoma", icon: LinkedinIcon, show: true },
     { href: site.links.github, label: "GitHub", sub: "github.com/Vantablack04", icon: GithubIcon, show: true },
-    { href: `mailto:${site.links.email}`, label: "E-mail", sub: site.links.email, icon: Mail, show: !!site.links.email },
   ].filter((l) => l.show);
+  const time = useLocalTime(site.timezone);
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(site.links.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${site.links.email}`;
+    }
+  };
 
   return (
     <section id="contact" className="relative overflow-hidden pt-28 pb-10 md:pt-40">
@@ -27,9 +39,35 @@ export function Contact() {
         </h2>
         <Reveal delay={0.2}>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-mist">
-            Stage de fin d'études, projet de recherche ou simple échange autour de la robotique mobile : je réponds avec plaisir.
+            Je cherche un stage de fin d'études de 4 à 6 mois à partir de février 2027, en robotique autonome, IA embarquée ou commande.
+            Une offre, un projet de recherche ou juste une question sur un de mes projets : écrivez-moi, je lis et je réponds à chaque message.
           </p>
         </Reveal>
+
+        {site.links.email && (
+          <Reveal delay={0.25}>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${site.links.email}?subject=${encodeURIComponent("Prise de contact via votre portfolio")}`}
+                className="group inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-cyan to-violet px-6 py-4 font-display text-lg font-semibold text-ink-950 shadow-[0_0_40px_-8px_rgba(34,211,238,0.7)] transition hover:brightness-110 md:text-xl"
+              >
+                <Mail size={20} />
+                {site.links.email}
+              </a>
+              <button
+                onClick={copy}
+                className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 text-sm text-white transition hover:border-white/40"
+                aria-live="polite"
+              >
+                {copied ? <Check size={16} className="text-emerald" /> : <Copy size={16} />}
+                {copied ? "Adresse copiée" : "Copier l'adresse"}
+              </button>
+            </div>
+            <p className="mt-4 text-sm text-slate-500">
+              Il est <span className="font-mono text-slate-300">{time}</span> à Fès en ce moment.
+            </p>
+          </Reveal>
+        )}
 
         <div className="mt-12 grid gap-3 md:grid-cols-3">
           {links.map((l, i) => (
@@ -62,11 +100,15 @@ export function Contact() {
           )}
         </div>
 
-        <footer className="mt-28 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 text-xs text-slate-500 md:flex-row">
+        <Reveal delay={0.1}>
+          <p className="mt-20 text-center font-hand text-3xl text-amber/90 md:text-4xl">Merci d'avoir pris le temps de me lire. À bientôt !</p>
+        </Reveal>
+
+        <footer className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 text-xs text-slate-500 md:flex-row">
           <span>
             © {new Date().getFullYear()} {site.name} · {site.role}
           </span>
-          <span className="font-mono">React · Three.js · Motion · Tailwind · Vite</span>
+          <span className="font-mono">Conçu et codé à Fès · React · Three.js · Motion</span>
           <button onClick={() => scrollToId("top")} className="inline-flex items-center gap-1.5 transition hover:text-white">
             Haut de page <ArrowUp size={14} />
           </button>

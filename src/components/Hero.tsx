@@ -74,6 +74,24 @@ export function Hero({ ready }: { ready: boolean }) {
           {site.availability}
         </motion.div>
 
+        <motion.div
+          initial={{ opacity: 0, rotate: -4, x: -10 }}
+          animate={ready ? { opacity: 1, rotate: -2, x: 0 } : {}}
+          transition={{ duration: 0.9, delay: d(0.05), ease: EASE }}
+          className="mb-1 ml-1 w-fit origin-left font-hand text-3xl text-amber md:text-4xl"
+        >
+          Bonjour, moi c'est
+          <motion.span
+            className="ml-2 inline-block"
+            animate={ready ? { rotate: [0, 18, -8, 18, 0] } : {}}
+            transition={{ duration: 1.4, delay: d(0.9), ease: "easeInOut" }}
+            style={{ originX: 0.7, originY: 0.8 }}
+            aria-hidden
+          >
+            👋
+          </motion.span>
+        </motion.div>
+
         <h1 className="font-display leading-[0.92] font-bold tracking-tighter text-white">
           <span className="block overflow-hidden">
             <motion.span
@@ -168,7 +186,7 @@ export function Hero({ ready }: { ready: boolean }) {
           {[
             { v: <Counter to={92} prefix="−" suffix=" %" />, l: "de coût de suivi grâce au PSO" },
             { v: <Counter to={0} />, l: "collision sur 6 scénarios" },
-            { v: <Counter to={4} />, l: "projets robotiques publiés" },
+            { v: <Counter to={5} />, l: "projets robotiques menés" },
             { v: <>ROS 2</>, l: "Humble · Nav2 · Gazebo" },
           ].map((s, i) => (
             <div key={i} className="bg-ink-950/80 px-5 py-5 backdrop-blur-md">

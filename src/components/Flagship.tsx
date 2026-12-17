@@ -182,8 +182,8 @@ export function Flagship() {
               <div className="font-mono text-[11px] tracking-wider text-violet uppercase">Point de départ · EIDIA</div>
               <h3 className="mt-2 font-display text-xl font-semibold text-white">Un contrôleur flou réglé à la main</h3>
               <p className="mt-2 text-sm leading-relaxed text-mist">
-                Une caméra monoculaire, une perception par réseaux de neurones et un contrôleur de Mamdani de 25 règles. Les fonctions
-                d'appartenance utilisent des valeurs rondes choisies par expertise : distance « moyenne » centrée sur 3,5 m, angles extrêmes au-delà de ±40°.
+                Détection YOLOv8, suivi ByteTrack et fusion LiDAR 2D + caméra RGB sous ROS 2, puis un contrôleur de Mamdani de 25 règles.
+                Ses fonctions d'appartenance utilisaient des valeurs rondes choisies par expertise : distance « moyenne » centrée sur 3,5 m, angles extrêmes au-delà de ±40°.
               </p>
             </div>
             <div className="grid place-items-center">
