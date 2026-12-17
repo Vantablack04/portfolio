@@ -132,7 +132,7 @@ function Portrait() {
       <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-amber/25 via-violet/20 to-cyan/25 blur-2xl" />
       <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink-900">
         {site.photo ? (
-          <img src={site.photo} alt={`Portrait de ${site.name}`} className="h-full w-full object-cover" loading="lazy" />
+          <img src={site.photo} alt={`Portrait de ${site.name}`} width={800} height={1000} className="h-full w-full object-cover object-top" loading="lazy" />
         ) : (
           <div className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_20%,rgba(251,191,36,0.18),transparent_55%),radial-gradient(circle_at_80%_90%,rgba(34,211,238,0.2),transparent_55%)]">
             <span className="font-display text-[7rem] leading-none font-bold tracking-tighter text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.5)]">FN</span>

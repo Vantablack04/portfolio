@@ -22,7 +22,7 @@ export const site = {
     cv: "cv-fortune-ngoma.pdf",
   },
   // Photo de profil : dépose l'image dans /public (ex. "photo.jpg") puis renseigne-la ici.
-  photo: "",
+  photo: "fortune-ngoma.webp",
   languages: [
     { name: "Français", level: "C2", pct: 100 },
     { name: "Anglais", level: "B2", pct: 70 },
