@@ -10,7 +10,7 @@
   :root { --ink: #0b1220; --muted: #4b5563; --line: #e5e7eb; --cyan: #0891b2; --violet: #7c3aed; --amber: #d97706; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 210mm; height: 297mm; }
-  body { font-family: "Inter Variable", sans-serif; color: var(--ink); font-size: 8.95pt; line-height: 1.38; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Inter Variable", sans-serif; color: var(--ink); font-size: 9.3pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .page { position: relative; width: 210mm; height: 297mm; padding: 12mm 12mm 9mm; overflow: hidden; }
   .bar { position: absolute; inset: 0 0 auto 0; height: 4mm; background: linear-gradient(90deg, #22d3ee, #a855f7 60%, #fbbf24); }
   header { display: flex; justify-content: space-between; align-items: center; gap: 6mm; padding-bottom: 4mm; border-bottom: 1px solid var(--line); }
@@ -27,9 +27,9 @@
   .grid { display: grid; grid-template-columns: 1fr 55mm; gap: 7mm; margin-top: 4.5mm; }
   h2 { font-family: "Space Grotesk Variable", sans-serif; font-size: 9.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); font-weight: 700; margin: 0 0 2.2mm; display: flex; align-items: center; gap: 2.5mm; }
   h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-  section { margin-bottom: 4mm; }
+  section { margin-bottom: 5.4mm; }
   p.lead { color: #1f2937; }
-  .item { margin-bottom: 2.4mm; }
+  .item { margin-bottom: 3.2mm; }
   .item:last-child { margin-bottom: 0; }
   .row { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
   .row h3 { font-size: 9.6pt; font-weight: 650; }
@@ -41,7 +41,7 @@
   .tags { margin-top: 1.2mm; display: flex; flex-wrap: wrap; gap: 1.2mm; }
   .tags span { font-size: 7.4pt; padding: 0.3mm 1.8mm; border-radius: 99px; background: #ecfeff; color: #0e7490; }
   .num { color: var(--cyan); font-weight: 650; white-space: nowrap; }
-  aside section { margin-bottom: 4.4mm; }
+  aside section { margin-bottom: 5mm; }
   .sk h4 { font-size: 8.6pt; font-weight: 650; margin-top: 1.8mm; }
   .sk h4:first-of-type { margin-top: 0; }
   .sk p { color: #374151; font-size: 8.4pt; }
@@ -54,12 +54,6 @@
   .soft { display: flex; flex-wrap: wrap; gap: 1.2mm; }
   .soft span { font-size: 7.8pt; padding: 0.4mm 2mm; border: 1px solid var(--line); border-radius: 99px; }
   .note { font-size: 7.8pt; color: var(--muted); }
-  .award { display: flex; gap: 3mm; align-items: center; margin: -1mm 0 4mm; padding: 2.4mm 3mm; border-radius: 2.5mm; background: linear-gradient(90deg, #fffbeb, #fef3c7 70%, #fff7ed); border: 1px solid #fde68a; }
-  .award h3 { font-size: 9.2pt; font-weight: 650; }
-  .award .date { color: #92400e; }
-  .award .num { color: #b45309; }
-  .aw-sub { font-size: 8.3pt; color: #78350f; margin-top: 0.3mm; }
-  .medal { flex-shrink: 0; width: 8mm; height: 8mm; border-radius: 50%; display: grid; place-items: center; font-size: 11pt; color: #fff; background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 0 0 0.6mm #fde68a; }
   .sk-inline { font-size: 8.3pt; color: #374151; }
   ul.courses { margin-top: 0; font-size: 8.2pt; color: #374151; }
   ul.courses li { margin-bottom: 0.8mm; }
@@ -93,18 +87,11 @@
         <h2>Profil</h2>
         <p class="lead">
           Élève-ingénieur en dernière année à l'UEMF (EIDIA), je conçois des robots mobiles de bout en bout&nbsp;: perception par vision et IA
-          embarquée, navigation sous ROS&nbsp;2, commande et optimisation. Rigoureux, attaché aux résultats mesurés et habitué au travail en
-          équipe, y compris comme chef de projet.
+          embarquée, navigation sous ROS&nbsp;2, commande et optimisation. Rigoureux, j'aime voir une idée passer de la simulation au robot réel,
+          et chaque projet est pour moi l'occasion d'aller un cran plus loin. Je souhaite mettre cette curiosité et cette énergie au service
+          d'une équipe ambitieuse lors de mon stage de fin d'études.
         </p>
       </section>
-
-      <div class="award">
-        <div class="medal">★</div>
-        <div>
-          <div class="row"><h3>Prix d'excellence académique · Meilleur étudiant congolais en sciences &amp; techniques</h3><span class="date">Déc. 2026</span></div>
-          <div class="aw-sub">UESCOM, Honoris Day (UMB Édition&nbsp;3), Rabat · moyenne de <span class="num">17,77/20</span> en 2025-2026 (2<sup>e</sup>&nbsp;année du cycle ingénieur)</div>
-        </div>
-      </div>
 
       <section>
         <h2>Expérience</h2>
@@ -146,12 +133,6 @@
           <div class="row"><h3>Suivi de personne par logique floue (projet EIDIA)</h3><span class="date">2026</span></div>
           <ul>
             <li>Détection YOLOv8, suivi ByteTrack et fusion LiDAR 2D + caméra RGB sous ROS&nbsp;2&nbsp;; contrôleur de Mamdani 5×5 sous MATLAB/Simulink, à l'origine du stage LMSD.</li>
-          </ul>
-        </div>
-        <div class="item">
-          <div class="row"><h3>Autres projets ROS&nbsp;2</h3><span class="date">2025 – 2026</span></div>
-          <ul>
-            <li><b>ROS&nbsp;2 Fleet Lab</b>&nbsp;: flotte multi-robots (10 paquets, actions, arrêt d'urgence) · <b>Bumperbot</b>&nbsp;: robot différentiel, de l'URDF à la commande des roues.</li>
           </ul>
         </div>
       </section>
