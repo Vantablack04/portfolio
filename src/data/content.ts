@@ -91,9 +91,9 @@ export const journey: JourneyStep[] = [
     phase: "Approfondissement",
     title: "Bumperbot : du modèle URDF à la commande des roues",
     place: "Formation · training_udemy",
-    text: "Modélisation complète d'un robot différentiel (URDF/Xacro, maillages STL), simulation Gazebo, ros2_control, cinématique différentielle et téléopération à la manette, en Python et en C++.",
+    text: "Modélisation complète d'un robot différentiel (URDF/Xacro, maillages STL), simulation Gazebo, ros2_control, cinématique différentielle et téléopération à la manette.",
     bridge: "Prochaine étape : déployer le contrôleur optimisé sur un robot réel.",
-    tags: ["URDF / Xacro", "ros2_control", "C++", "Cinématique"],
+    tags: ["URDF / Xacro", "ros2_control", "Gazebo", "Cinématique"],
     project: "bumperbot",
     accent: "pink",
   },
@@ -195,14 +195,14 @@ export const projects: Project[] = [
     summary:
       "Construction pas à pas d'un robot mobile à entraînement différentiel : description URDF/Xacro avec maillages, simulation Gazebo, ros2_control, contrôleur cinématique et téléopération à la manette.",
     highlights: [
-      "Modèle URDF/Xacro avec maillages STL, IMU et roues folles",
+      "Modèle URDF/Xacro avec maillages STL : châssis, deux roues motrices et deux billes porteuses",
       "Intégration ros2_control et Gazebo",
       "Contrôleur cinématique : passage de (v, ω) aux vitesses des roues par le modèle différentiel",
-      "Exemples en Python et en C++, téléopération au joystick",
+      "Exemples en Python et téléopération à la manette ; la version C++ est en préparation",
     ],
-    stack: ["ROS 2", "URDF / Xacro", "ros2_control", "Gazebo", "C++", "Python", "NumPy"],
+    stack: ["ROS 2", "URDF / Xacro", "ros2_control", "Gazebo", "Python", "NumPy"],
     metrics: [
-      { value: "2", label: "langages (Py / C++)" },
+      { value: "4", label: "paquets ROS 2" },
       { value: "7", label: "maillages STL" },
       { value: "v, ω", label: "→ roues" },
     ],
@@ -213,7 +213,7 @@ export const projects: Project[] = [
 
 export const pso = {
   repo: "https://github.com/Vantablack04/fuzzy-pso-person-following",
-  report: "https://github.com/Vantablack04/fuzzy-pso-person-following/blob/main/fuzzy-pso-person-following/docs/Rapport_de_stage_LMSD.pdf",
+  report: "https://github.com/Vantablack04/fuzzy-pso-person-following/blob/main/docs/Rapport_de_stage_LMSD.pdf",
   video: "", // ex. "videos/suivi-personne.mp4"
   // Coûts par scénario (pso_best_params.json, approche mixte)
   scenarios: [

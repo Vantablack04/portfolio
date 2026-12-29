@@ -4,7 +4,7 @@ import { OctagonX, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useCanvasLoop } from "../ui/primitives";
 
-type Status = "executing" | "returning" | "charging" | "stopped";
+export type Status = "executing" | "returning" | "charging" | "stopped";
 interface Robot {
   id: string;
   type: string;
@@ -43,7 +43,7 @@ const mk = (id: string, type: string, color: string, speed: number, drain: numbe
   trail: [],
 });
 
-const LABEL: Record<Status, string> = { executing: "en mission", returning: "retour charge", charging: "en charge", stopped: "ARRÊT" };
+export const LABEL: Record<Status, string> = { executing: "en mission", returning: "retour charge", charging: "en charge", stopped: "ARRÊT" };
 
 export function FleetDemo() {
   const robots = useRef<Robot[]>([
@@ -151,61 +151,77 @@ export function FleetDemo() {
     }
   });
 
-  const avg = snap.reduce((s, r) => s + r.battery, 0) / snap.length;
-
   return (
     <div className="grid sm:grid-cols-[1.2fr_1fr]">
       <div className="relative">
         <canvas ref={ref} className="block aspect-square w-full" aria-label="Simulation de flotte multi-robots" />
         {estop && <div className="pointer-events-none absolute inset-0 border-2 border-rose-500/70 shadow-[inset_0_0_60px_rgba(244,63,94,0.35)]" />}
       </div>
-      <div className="flex flex-col gap-2.5 border-t border-white/5 p-4 font-mono text-[11px] sm:border-t-0 sm:border-l">
-        <div className="text-[10px] tracking-widest text-slate-500 uppercase">/get_fleet_status</div>
-        <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-lg bg-white/[0.03] p-2">
-            <div className="text-lg text-white">{snap.length}</div>
-            <div className="text-[9px] text-slate-500">robots</div>
+      <FleetPanel robots={snap} estop={estop} onToggle={() => setEstop((e) => !e)} />
+    </div>
+  );
+}
+
+export interface PanelRobot {
+  id: string;
+  type: string;
+  color: string;
+  battery: number;
+  low: number;
+  status: Status;
+  tasks: number;
+}
+
+/** Tableau de bord /get_fleet_status, partagé par les vues 2D et 3D. */
+export function FleetPanel({ robots, estop, onToggle }: { robots: PanelRobot[]; estop: boolean; onToggle: () => void }) {
+  const avg = robots.reduce((s, r) => s + r.battery, 0) / robots.length;
+  return (
+    <div className="flex flex-col gap-2.5 border-t border-white/5 p-4 font-mono text-[11px] sm:border-t-0 sm:border-l">
+      <div className="text-[10px] tracking-widest text-slate-500 uppercase">/get_fleet_status</div>
+      <div className="grid grid-cols-3 gap-2 text-center">
+        <div className="rounded-lg bg-white/[0.03] p-2">
+          <div className="text-lg text-white">{robots.length}</div>
+          <div className="text-[9px] text-slate-500">robots</div>
+        </div>
+        <div className="rounded-lg bg-white/[0.03] p-2">
+          <div className="text-lg text-white">{robots.filter((r) => r.status === "executing").length}</div>
+          <div className="text-[9px] text-slate-500">en mission</div>
+        </div>
+        <div className="rounded-lg bg-white/[0.03] p-2">
+          <div className="text-lg text-white">{avg.toFixed(0)}%</div>
+          <div className="text-[9px] text-slate-500">batterie moy.</div>
+        </div>
+      </div>
+      {robots.map((r) => (
+        <div key={r.id} className="rounded-lg border border-white/5 bg-white/[0.02] p-2.5">
+          <div className="flex items-center justify-between">
+            <span className="flex min-w-0 items-center gap-1.5 text-white" title={r.type}>
+              <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: r.color }} />
+              {r.id}
+            </span>
+            <span className={"shrink-0 " + (r.status === "stopped" ? "text-rose-400" : r.status === "charging" ? "text-emerald" : "text-slate-400")}>{LABEL[r.status]}</span>
           </div>
-          <div className="rounded-lg bg-white/[0.03] p-2">
-            <div className="text-lg text-white">{snap.filter((r) => r.status === "executing").length}</div>
-            <div className="text-[9px] text-slate-500">en mission</div>
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/5">
+            <div
+              className="h-full rounded-full transition-all duration-300"
+              style={{ width: `${r.battery}%`, background: r.battery < r.low ? "#fb7185" : r.battery < 60 ? "#fbbf24" : "#34d399" }}
+            />
           </div>
-          <div className="rounded-lg bg-white/[0.03] p-2">
-            <div className="text-lg text-white">{avg.toFixed(0)}%</div>
-            <div className="text-[9px] text-slate-500">batterie moy.</div>
+          <div className="mt-1 flex justify-between text-[9.5px] text-slate-500">
+            <span>{r.battery.toFixed(0)} % · seuil {r.low} %</span>
+            <span>{r.tasks} tâches</span>
           </div>
         </div>
-        {snap.map((r) => (
-          <div key={r.id} className="rounded-lg border border-white/5 bg-white/[0.02] p-2.5">
-            <div className="flex items-center justify-between">
-              <span className="flex min-w-0 items-center gap-1.5 text-white" title={r.type}>
-                <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: r.color }} />
-                {r.id}
-              </span>
-              <span className={"shrink-0 " + (r.status === "stopped" ? "text-rose-400" : r.status === "charging" ? "text-emerald" : "text-slate-400")}>{LABEL[r.status]}</span>
-            </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/5">
-              <div
-                className="h-full rounded-full transition-all duration-300"
-                style={{ width: `${r.battery}%`, background: r.battery < r.low ? "#fb7185" : r.battery < 60 ? "#fbbf24" : "#34d399" }}
-              />
-            </div>
-            <div className="mt-1 flex justify-between text-[9.5px] text-slate-500">
-              <span>{r.battery.toFixed(0)} % · seuil {r.low} %</span>
-              <span>{r.tasks} tâches</span>
-            </div>
-          </div>
-        ))}
-        <button
-          onClick={() => setEstop((e) => !e)}
-          className={`mt-auto flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition ${
-            estop ? "bg-emerald text-ink-950 hover:bg-emerald/80" : "bg-rose-500 text-white hover:bg-rose-400"
-          }`}
-        >
-          {estop ? <Play size={14} /> : <OctagonX size={14} />}
-          {estop ? "Reprendre les missions" : "Arrêt d'urgence"}
-        </button>
-      </div>
+      ))}
+      <button
+        onClick={onToggle}
+        className={`mt-auto flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition ${
+          estop ? "bg-emerald text-ink-950 hover:bg-emerald/80" : "bg-rose-500 text-white hover:bg-rose-400"
+        }`}
+      >
+        {estop ? <Play size={14} /> : <OctagonX size={14} />}
+        {estop ? "Reprendre les missions" : "Arrêt d'urgence"}
+      </button>
     </div>
   );
 }

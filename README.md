@@ -14,7 +14,19 @@ commande floue optimisée par essaim particulaire et vision par ordinateur.
    - essaim PSO en 2D avec les réglages du stage.
 
    Viennent ensuite les résultats chiffrés, la galerie des figures du rapport (visionneuse), les limites et les perspectives.
-5. **Projets** : PV-CLIP (détection de chute : squelette, CLIP zero-shot, décision sur 4 trames), HospiBot (A* + LiDAR + effet SLAM), ROS 2 Fleet Lab (flotte et arrêt d'urgence), Bumperbot (joystick et cinématique différentielle).
+5. **Projets** : quatre scènes 3D temps réel (React Three Fiber), chacune avec la logique de son projet :
+   - **PV-CLIP** : squelette YOLO11-Pose à 17 points qui marche puis chute, robot qui suit avec sa caméra, incrustation
+     de ce que voit la Jetson (boîte YOLO, identité DeepSORT), scores CLIP zero-shot et décision sur 4 trames ;
+   - **HospiBot** : l'hôpital de 24 × 24 m, un TurtleBot3 stylisé dont le LiDAR 360° révèle la carte (murs qui s'allument,
+     grille d'occupation, zone gonflée façon costmap Nav2), chemin A* animé et mini-carte SLAM ;
+   - **ROS 2 Fleet Lab** : entrepôt avec trois robots réglés par les YAML du dépôt, vraies lignes de log des nœuds,
+     tableau de bord et arrêt d'urgence (onde de choc, freinage, gyrophare) ;
+   - **Bumperbot** : le vrai modèle du dépôt (maillages STL assemblés selon l'URDF, `public/models/bumperbot.glb`) piloté
+     par la cinématique de `simple_controller.py` ; cliquez au sol pour lui donner un objectif. On voit la vitesse de
+     chaque roue, leurs deux traces au sol et le centre instantané de rotation.
+
+   Les scènes ne sont montées qu'à l'approche de l'écran et se mettent en pause hors champ. Sans WebGL 2, la démo 2D
+   d'origine (`src/components/demos/`) prend le relais.
 6. **Compétences** : chaque compétence renvoie au projet où elle a été mise en œuvre, plus les langues et le savoir-être.
 7. **Distinctions & certifications** : prix d'excellence académique UESCOM 2026 (certificat en visionneuse) et les 7 formations Udemy en cours, avec leur avancement.
 8. **Contact** : e-mail (copie en un clic), LinkedIn, GitHub et téléchargement du CV.

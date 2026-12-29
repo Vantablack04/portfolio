@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight, Check } from "lucide-react";
-import { useRef, type ReactNode } from "react";
+import { lazy, useRef, type ReactNode } from "react";
 import { projects, type ProjectId } from "../data/content";
 import { BumperbotDemo } from "./demos/BumperbotDemo";
 import { FallDemo } from "./demos/FallDemo";
@@ -8,12 +8,19 @@ import { FleetDemo } from "./demos/FleetDemo";
 import { HospiDemo } from "./demos/HospiDemo";
 import { GithubIcon } from "./ui/icons";
 import { DemoFrame, Reveal, SectionHeading, Tag } from "./ui/primitives";
+import { Lazy3D, SceneLoader } from "./three/Lazy3D";
+
+// scènes 3D chargées à la demande (three.js est partagé avec l'essaim de l'accueil)
+const Bumperbot3D = lazy(() => import("./demos3d/Bumperbot3D"));
+const Fleet3D = lazy(() => import("./demos3d/Fleet3D"));
+const Hospi3D = lazy(() => import("./demos3d/Hospi3D"));
+const Fall3D = lazy(() => import("./demos3d/Fall3D"));
 
 const DEMOS: Partial<Record<ProjectId, { el: ReactNode; label: string }>> = {
-  pvclip: { el: <FallDemo />, label: "pv_clip/jetson · tensorrt" },
-  hospibot: { el: <HospiDemo />, label: "hospibot/nav2 · slam" },
-  fleet: { el: <FleetDemo />, label: "fleet_manager/dashboard" },
-  bumperbot: { el: <BumperbotDemo />, label: "bumperbot_controller/teleop" },
+  pvclip: { el: <Lazy3D comp={Fall3D} fallback={<FallDemo />} placeholder={<SceneLoader className="aspect-[4/3]" />} />, label: "pv_clip · jetson · vue 3D" },
+  hospibot: { el: <Lazy3D comp={Hospi3D} fallback={<HospiDemo />} />, label: "hospibot · nav2 + slam en 3D" },
+  fleet: { el: <Lazy3D comp={Fleet3D} fallback={<FleetDemo />} placeholder={<SceneLoader className="aspect-[4/3]" />} />, label: "fleet_manager · entrepôt 3D" },
+  bumperbot: { el: <Lazy3D comp={Bumperbot3D} fallback={<BumperbotDemo />} />, label: "bumperbot_controller · vue 3D" },
 };
 
 function ProjectRow({ p, i }: { p: (typeof projects)[number]; i: number }) {
@@ -107,7 +114,7 @@ export function Projects() {
           index="04"
           kicker="Projets"
           title="De l'IA embarquée jusqu'aux roues."
-          intro="Chaque démo ci-dessous tourne en direct dans votre navigateur et reprend la logique du projet : détection de chute, planification de chemin, gestion de flotte et cinématique différentielle. En attendant les vidéos des robots réels."
+          intro="Chaque démo ci-dessous est une scène 3D calculée en direct dans votre navigateur, avec la logique du projet : détection de chute, cartographie et planification, gestion de flotte, cinématique différentielle. Le Bumperbot est le vrai modèle du dépôt, assemblé à partir de ses maillages STL. En attendant les vidéos des robots réels."
         />
         <div className="space-y-32 md:space-y-44">
           {projects.map((p, i) => (

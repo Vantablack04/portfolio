@@ -5,6 +5,7 @@ import { site } from "../data/site";
 import { scrollToId } from "./Chrome";
 import { Counter, Magnetic } from "./ui/primitives";
 import { GithubIcon, LinkedinIcon } from "./ui/icons";
+import { Guard, hasWebGL2 } from "./three/Lazy3D";
 
 const HeroSwarm = lazy(() => import("./HeroSwarm"));
 
@@ -54,7 +55,10 @@ export function Hero({ ready }: { ready: boolean }) {
         <div className="absolute top-1/3 -right-40 h-[500px] w-[500px] rounded-full bg-violet/15 blur-[140px]" />
         <div className="absolute bottom-0 -left-40 h-[400px] w-[500px] rounded-full bg-amber/[0.06] blur-[120px]" />
         <div className="absolute inset-0 opacity-90 md:left-[30%]">
-          <Suspense fallback={null}>{ready && <HeroSwarm reduced={reduced} />}</Suspense>
+          {/* sans WebGL 2, le fond dégradé suffit : surtout ne pas faire tomber la page */}
+          <Guard>
+            <Suspense fallback={null}>{ready && hasWebGL2() && <HeroSwarm reduced={reduced} />}</Suspense>
+          </Guard>
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/70 to-transparent md:via-ink-950/40" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-950 to-transparent" />

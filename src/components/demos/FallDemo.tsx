@@ -4,14 +4,14 @@
 // Les scores sont simulés à partir de la posture du squelette ; aucune image n'est stockée.
 import { useCanvasLoop } from "../ui/primitives";
 
-const CYCLE = 10; // s
-const PROMPTS = ["une personne qui marche", "une personne qui tombe", "une personne allongée au sol"];
+export const CYCLE = 10; // s
+export const PROMPTS = ["une personne qui marche", "une personne qui tombe", "une personne allongée au sol"];
 const MONO = "JetBrains Mono Variable, monospace";
 
-type Pose = { x: number; angle: number; phase: number; lying: number };
+export type Pose = { x: number; angle: number; phase: number; lying: number };
 
 /** Posture de la personne en fonction du temps dans le cycle. */
-function poseAt(t: number): Pose {
+export function poseAt(t: number): Pose {
   const walk = (s: number) => s * 0.085; // vitesse en fraction de largeur / s
   if (t < 4) return { x: 0.18 + walk(t), angle: 0, phase: t * 7, lying: 0 };
   const x0 = 0.18 + walk(4);
@@ -30,13 +30,23 @@ function poseAt(t: number): Pose {
 }
 
 /** Scores CLIP simulés (softmax sur trois invites). */
-function clipScores(p: Pose, falling: boolean): number[] {
+export function clipScores(p: Pose, falling: boolean): number[] {
   const a = p.angle / (Math.PI / 2);
   const logits = [4 * (1 - a), falling ? 3.6 : 0.6 + a * 1.2, p.lying * 4.2 + a * 1.4];
   const m = Math.max(...logits);
   const ex = logits.map((l) => Math.exp(l - m));
   const s = ex.reduce((x, y) => x + y, 0);
   return ex.map((v) => v / s);
+}
+
+/** Fenêtre temporelle : 4 trames analysées toutes les 0,25 s ; la chute n'est confirmée que si les 4 concordent. */
+export function fourFrames(ct: number): boolean[] {
+  return [0, 1, 2, 3].map((k) => {
+    const tk = ct - (3 - k) * 0.25;
+    if (tk < 0) return false;
+    const s = clipScores(poseAt(tk), tk >= 4 && tk < 4.9);
+    return s[1] + s[2] > 0.6;
+  });
 }
 
 function rr(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -53,14 +63,7 @@ export function FallDemo() {
     const sc = clipScores(p, falling);
     const isFall = sc[1] + sc[2] > 0.6;
 
-    // fenêtre temporelle : 4 trames analysées toutes les 0,25 s
-    const frames = [0, 1, 2, 3].map((k) => {
-      const tk = ct - (3 - k) * 0.25;
-      if (tk < 0) return false;
-      const pk = poseAt(tk);
-      const s = clipScores(pk, tk >= 4 && tk < 4.9);
-      return s[1] + s[2] > 0.6;
-    });
+    const frames = fourFrames(ct);
     const confirmed = frames.every(Boolean);
 
     ctx.clearRect(0, 0, w, h);
