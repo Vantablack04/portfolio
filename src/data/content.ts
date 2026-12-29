@@ -213,7 +213,7 @@ export const projects: Project[] = [
 
 export const pso = {
   repo: "https://github.com/Vantablack04/fuzzy-pso-person-following",
-  report: "https://github.com/Vantablack04/fuzzy-pso-person-following/blob/main/docs/Rapport_de_stage_LMSD.pdf",
+  report: "https://github.com/Vantablack04/fuzzy-pso-person-following/blob/main/fuzzy-pso-person-following/docs/Rapport_de_stage_LMSD.pdf",
   video: "", // ex. "videos/suivi-personne.mp4"
   // Coûts par scénario (pso_best_params.json, approche mixte)
   scenarios: [
